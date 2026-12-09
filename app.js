@@ -19,7 +19,7 @@
     empty: $("emptyState"),
     btnShuffle: $("btnShuffle"), btnWeak: $("btnWeak"),
     btnPrev: $("btnPrev"), btnNext: $("btnNext"), btnFlip: $("btnFlip"),
-    btnReset: $("btnReset")
+    btnReset: $("btnReset"), btnTheme: $("btnTheme")
   };
 
   const state = {
@@ -31,6 +31,32 @@
     flipped: false,
     mastery: {}      // id -> 1 | 2 | 3
   };
+
+  /* ---------- theme ---------- */
+  const THEME_KEY = "xianzi-theme";
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const meta = document.getElementById("metaTheme");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#131018" : "#f8f5f0");
+    if (el.btnTheme) {
+      const label = theme === "dark" ? "切换到日间模式" : "切换到夜间模式";
+      el.btnTheme.title = label;
+      el.btnTheme.setAttribute("aria-label", label);
+      el.btnTheme.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    }
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function toggleTheme() {
+    applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+  }
 
   /* ---------- persistence ---------- */
   function load() {
@@ -219,6 +245,8 @@
     rebuild();
   });
 
+  el.btnTheme.addEventListener("click", toggleTheme);
+
   document.addEventListener("keydown", (e) => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
     if (e.code === "Space") { e.preventDefault(); flip(); }
@@ -227,6 +255,7 @@
     else if (e.key === "1") rate(1);
     else if (e.key === "2") rate(2);
     else if (e.key === "3") rate(3);
+    else if (e.key === "t" || e.key === "T") toggleTheme();
   });
 
   // touch swipe
@@ -245,5 +274,6 @@
 
   /* ---------- boot ---------- */
   load();
+  applyTheme(currentTheme(), false);
   rebuild();
 })();

@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>盘丝大法 · 口语闪卡</title>
 <meta name="description" content="雅思仙子口语体系闪卡：横轴 · 万能体系 · 保命手段 · Part 3">
+<meta name="theme-color" id="metaTheme" content="#f8f5f0">
+<script>
+  // 首屏前定主题，避免闪白
+  (function () {
+    try {
+      var saved = localStorage.getItem("xianzi-theme");
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  })();
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,6 +35,15 @@
     <div class="stat">
       <strong id="statMastered">0</strong><span>/ <em id="statTotal">0</em> 已掌握</span>
     </div>
+    <button class="icon-btn theme-btn" id="btnTheme" title="切换夜间模式" aria-label="切换夜间模式">
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"></circle>
+        <path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M5.6 5.6 7.2 7.2M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"></path>
+      </svg>
+    </button>
     <button class="icon-btn" id="btnReset" title="清空学习记录">重置</button>
   </div>
 </header>
@@ -82,7 +104,7 @@
     <button class="nav-btn" id="btnNext">下一张 →</button>
   </div>
 
-  <p class="footnote">空格 翻面 · ← → 切换 · 1 / 2 / 3 标记熟练度 · 进度只存在本机浏览器</p>
+  <p class="footnote">空格 翻面 · ← → 切换 · 1 / 2 / 3 标记熟练度 · T 夜间模式 · 进度只存在本机浏览器</p>
 </main>
 
 <script src="data.js"></script>
