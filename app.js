@@ -170,7 +170,13 @@
     state.mastery[card.id] = level;
     save();
     animateOut(1, () => {
-      state.idx = (state.idx + 1) % state.order.length;
+      if (state.weakOnly && level >= 2) {
+        // 只练不熟模式下，已掌握的卡片即时从队列里移除
+        state.order.splice(state.idx, 1);
+        if (state.idx >= state.order.length) state.idx = 0;
+      } else {
+        state.idx = (state.idx + 1) % state.order.length;
+      }
       state.flipped = false;
       render();
     });
