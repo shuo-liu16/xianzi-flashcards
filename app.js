@@ -14,7 +14,9 @@
     card: $("card"),
     cardInner: $("cardInner"),
     frontCat: $("frontCat"), frontNo: $("frontNo"), frontTitle: $("frontTitle"), frontPrompt: $("frontPrompt"),
+    frontPattern: $("frontPattern"),
     backCat: $("backCat"), backNo: $("backNo"), backTitle: $("backTitle"),
+    backPattern: $("backPattern"),
     backPairs: $("backPairs"), backTip: $("backTip"),
     empty: $("emptyState"),
     btnShuffle: $("btnShuffle"), btnWeak: $("btnWeak"),
@@ -140,6 +142,8 @@
 
     if (!card) return;
 
+    const isPattern = card.type === "pattern";
+
     el.frontCat.textContent = card.cat;
     el.backCat.textContent = card.cat;
     el.frontNo.textContent = pad(state.idx + 1);
@@ -148,18 +152,34 @@
     el.backTitle.textContent = card.title;
     el.frontPrompt.textContent = card.front;
 
+    // 句型卡：正面给结构 + 场景，背面重复结构做提醒
+    el.frontPattern.textContent = card.pattern || "";
+    el.frontPattern.classList.toggle("show", isPattern && !!card.pattern);
+    el.backPattern.textContent = card.pattern || "";
+    el.backPattern.classList.toggle("show", isPattern && !!card.pattern);
+
+    el.backPairs.classList.toggle("cn-first", isPattern);
     el.backPairs.innerHTML = "";
     (card.pairs || []).forEach((p) => {
       const wrap = document.createElement("div");
       wrap.className = "pair";
+
       const en = document.createElement("div");
       en.className = "pair-en";
-      en.textContent = p.en;
+      en.textContent = p.en || "";
+
       const cn = document.createElement("div");
       cn.className = "pair-cn";
       cn.textContent = p.cn || "";
-      wrap.appendChild(en);
-      if (p.cn) wrap.appendChild(cn);
+
+      // 句型卡：中文在上、英文在下；其余卡片保持英文在上、中文在下
+      if (isPattern) {
+        wrap.appendChild(cn);
+        wrap.appendChild(en);
+      } else {
+        wrap.appendChild(en);
+        if (p.cn) wrap.appendChild(cn);
+      }
       el.backPairs.appendChild(wrap);
     });
     el.backTip.textContent = card.tip || "";

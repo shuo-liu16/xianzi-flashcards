@@ -271,6 +271,31 @@ h1 {
   color: var(--prompt-ink);
   max-width: 42em;
 }
+/* 句型卡：结构框 */
+.pattern-box { display: none; }
+.pattern-box.show {
+  display: block;
+  margin: 2px 0 14px;
+  padding: 11px 14px;
+  border-radius: 10px 12px 12px 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 13.5px;
+  line-height: 1.72;
+  font-weight: 500;
+  letter-spacing: .2px;
+  white-space: pre-line;
+}
+.pattern-box.big.show {
+  margin: 10px 0 4px;
+  padding: 16px 18px;
+  font-size: clamp(16px, 2.1vw, 19px);
+  line-height: 1.85;
+  color: var(--en-ink);
+  font-weight: 600;
+}
+
 .flip-hint {
   margin-top: auto; padding-top: 16px;
   font-size: 12px; color: var(--hint-ink); letter-spacing: .5px;
@@ -295,6 +320,33 @@ h1 {
   letter-spacing: .1px;
 }
 .pair-cn { margin-top: 5px; font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
+
+/* 句型卡：中文在上、英文在下，带序号 */
+.pairs.cn-first { counter-reset: ex; }
+.pairs.cn-first .pair { position: relative; padding-left: 24px; }
+.pairs.cn-first .pair::before {
+  counter-increment: ex;
+  content: counter(ex);
+  position: absolute; left: 0; top: 3px;
+  width: 16px; height: 16px;
+  display: grid; place-items: center;
+  font-size: 10px; color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.pairs.cn-first .pair-cn {
+  margin: 0 0 5px;
+  font-size: clamp(14px, 1.9vw, 16px);
+  line-height: 1.65;
+  color: var(--prompt-ink);
+  font-weight: 500;
+}
+.pairs.cn-first .pair-en {
+  font-size: clamp(13px, 1.75vw, 14.5px);
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
 
 .tip {
   margin-top: 6px; padding: 9px 12px;

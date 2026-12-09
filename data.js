@@ -657,5 +657,161 @@ window.DECK = [
       { en: "线下：Taking part in activities / attending relevant classes + 展开具体实现方式。", cn: "线下：参加活动、上相关课程，同样要具体。" }
     ],
     tip: "线上 / 线下两分法，几乎通吃「如何学/如何了解」类题"
+  },
+
+  /* ============ 句型（取自 Part 3 答案的常用骨架） ============ */
+  {
+    id: "x1", cat: "句型", type: "pattern", title: "句型 01 · 缓兵表态",
+    pattern: "It's hard to say / draw an absolute conclusion, because …",
+    front: "用于：二选一、比较类、绝对化提问。先拒绝站队，再给条件。",
+    pairs: [
+      { cn: "很难说哪个更重要，因为两者各有各的好处。", en: "It's hard to say which one is more important, because each of them has its own strengths." },
+      { cn: "我觉得很难一概而论，因为每个人的情况差别很大。", en: "I think it's hard to draw an absolute conclusion, because everyone's situation is quite different." },
+      { cn: "这取决于年龄，所以我没法简单地说「是」或「不是」。", en: "It depends on age, so I can't simply say yes or no." }
+    ],
+    tip: "别停在这句上，后面必须紧跟「对 A 来说…，对 B 来说…」，否则等于没答。"
+  },
+  {
+    id: "x2", cat: "句型", type: "pattern", title: "句型 02 · 现象 + 举例开场",
+    pattern: "It is commonplace to hear / see … in our daily life, and here are some typical examples.",
+    front: "用于：What kinds of … are there? / Is … common in your country? 这类要你列举的题。",
+    pairs: [
+      { cn: "在我们的日常生活中，听到各种噪音是很常见的，下面就是几个典型例子。", en: "It is commonplace to hear various noises in our daily life, and here are some typical examples." },
+      { cn: "现在年轻人熬夜已经是很普遍的现象，我身边就有不少例子。", en: "It is commonplace for young people to stay up late nowadays, and I can name quite a few examples around me." },
+      { cn: "在中国，手机支付是很平常的事，连菜市场都能扫码。", en: "In China, it is commonplace for people to pay by phone — even vegetable markets accept QR codes." }
+    ],
+    tip: "commonplace = 司空见惯，比 common 更书面；后面一定要真的给 2–3 个例子，每个再展开一句。"
+  },
+  {
+    id: "x3", cat: "句型", type: "pattern", title: "句型 03 · 原因状语开头",
+    pattern: "Driven by …, … / Given …, …",
+    front: "用于：解释某个现象的成因。比 because 书面，适合放在 P3 第一句。",
+    pairs: [
+      { cn: "在经济快速发展的推动下，城市街道上挤满了汽车。", en: "Driven by rapid economic growth, city streets are packed with vehicles." },
+      { cn: "考虑到中国人口众多、竞争激烈，年轻人常常要学习到深夜。", en: "Given China's large population and fierce competition, young people often have to study late into the night." },
+      { cn: "受旅游热潮的影响，一到假期这些景点就人满为患。", en: "Driven by the tourism boom, these attractions are packed with visitors during holidays." }
+    ],
+    tip: "Given 后面接名词短语最省事；Driven by 后面也必须是名词，不能接一个完整句子。"
+  },
+  {
+    id: "x4", cat: "句型", type: "pattern", title: "句型 04 · 三点并列",
+    pattern: "First of all, … Besides, … As a result, …",
+    front: "用于：任何需要两个以上理由的题。三个连接词直接撑起 40 秒。",
+    pairs: [
+      { cn: "首先，这里交通很方便。其次，附近有很多餐厅。因此，周末总是很拥挤。", en: "First of all, it has excellent transport links. Besides, there are plenty of restaurants nearby. As a result, it is always crowded at weekends." },
+      { cn: "首先，它帮我省了很多时间。此外，它让我接触到不同的想法。所以我现在离不开它。", en: "First of all, it saves me a lot of time. Besides, it exposes me to different ideas. As a result, I can hardly live without it now." },
+      { cn: "首先，它很便宜。其次，它随处都能买到。因此它成了学生最常买的东西。", en: "First of all, it is affordable. Besides, it is available almost everywhere. As a result, it has become the most common purchase among students." }
+    ],
+    tip: "Besides 后面不要再加 and；As a result 只能接结果，不能接第二个原因。"
+  },
+  {
+    id: "x5", cat: "句型", type: "pattern", title: "句型 05 · 前后对比",
+    pattern: "A is more …, while B … / Unlike A, B … / Compared with A, B …",
+    front: "用于：differences 题、过去 vs 现在、城市 vs 乡村、老人 vs 年轻人。",
+    pairs: [
+      { cn: "在家看电影更放松，而在电影院看能享受更好的视听效果。", en: "Watching movies at home is more relaxing, while seeing them in a cinema allows us to enjoy better sound and visual effects." },
+      { cn: "和过去相比，现在的食物更精致，种类也更多。", en: "Compared with the past, food today is more exquisite and comes in more varieties." },
+      { cn: "与老年人相比，年轻人更愿意尝试新科技。", en: "Unlike older people, young people are more willing to try new technology." }
+    ],
+    tip: "while 前后结构要对称；Unlike / Compared with 后面接名词，别接句子。"
+  },
+  {
+    id: "x6", cat: "句型", type: "pattern", title: "句型 06 · 让步转折",
+    pattern: "Although …, … / Even so, I would say …",
+    front: "用于：先承认对方的观点，再转折。让答案显得不绝对。",
+    pairs: [
+      { cn: "虽然人很多让我们有点累，但我还是很享受和朋友一起出门。", en: "Although the crowds made our outing a little tiring, I still enjoyed going out with my friend." },
+      { cn: "虽然特效很震撼，但我很难和里面的故事产生共鸣。", en: "Although the special effects were stunning, I could hardly connect with the story." },
+      { cn: "虽然这个 app 很有用，但它也有让我分心的时候。", en: "Although this app is extremely useful, there are times when it distracts me." }
+    ],
+    tip: "although 和 but 不能同时出现；「Even so, I would say …」是很好用的翻盘句。"
+  },
+  {
+    id: "x7", cat: "句型", type: "pattern", title: "句型 07 · 递进 + 结果",
+    pattern: "It can not only …, but also …, making it …",
+    front: "用于：讲好处时把两句合成一句，结尾接 making it … 直接升一个档。",
+    pairs: [
+      { cn: "绿化不仅能净化空气，还能美化整个区域，让城市更宜居。", en: "Greenery can not only purify the air, but also beautify the whole area, making the city a more pleasant place to live in." },
+      { cn: "这个 app 不仅能查信息，还能推荐当地美食，让旅行方便很多。", en: "This app can not only provide information, but also recommend local food, making travelling much easier." },
+      { cn: "运动不仅能塑形，还能改善心情，让人更有精力。", en: "Exercise can not only keep us in shape, but also improve our mood, making us more energetic." }
+    ],
+    tip: "making 的逻辑主语必须和前面一致，否则就变成悬垂结构，考官会听出来。"
+  },
+  {
+    id: "x8", cat: "句型", type: "pattern", title: "句型 08 · 列举原因",
+    pattern: "There are several reasons why …, and the main one is that …",
+    front: "用于：Why do people …? / Why is … so popular? 开头一句先把框架立住。",
+    pairs: [
+      { cn: "人们喜欢去拥挤的地方有几个原因，最主要的是那里能满足购物和娱乐的需求。", en: "There are several reasons why people go to crowded places, and the main one is that they can meet their needs for shopping and entertainment there." },
+      { cn: "我选择住在这个城市有几个原因，主要是这里工作机会更多。", en: "There are several reasons why I chose to live in this city, and the main one is that there are more job opportunities here." },
+      { cn: "这个节目这么受欢迎有几个原因，最重要的一点是它很真实。", en: "There are several reasons why this programme is so popular, and the most important one is that it feels real." }
+    ],
+    tip: "主因说完再补一句 Besides, …，结构立刻完整；不要三个原因都用 the main one。"
+  },
+  {
+    id: "x9", cat: "句型", type: "pattern", title: "句型 09 · 倒装强调",
+    pattern: "Only in this way can … / Only when … will …",
+    front: "用于：解决方案题、条件类题。倒装句是 P3 最好用的加分点。",
+    pairs: [
+      { cn: "只有这样，这些地方才能吸引游客。", en: "Only in this way can these places attract visitors." },
+      { cn: "只有政府和个人都努力，这个问题才能解决。", en: "Only when both the government and individuals make efforts can this problem be solved." },
+      { cn: "只有孩子真正感兴趣，他们才能坚持学下去。", en: "Only when children are genuinely interested can they keep learning." }
+    ],
+    tip: "倒装只提前助动词（can / will / do），实义动词位置不动。"
+  },
+  {
+    id: "x10", cat: "句型", type: "pattern", title: "句型 10 · 举例聚焦",
+    pattern: "Take … as an example. / …, such as …, to name a few.",
+    front: "用于：需要具体例子的时候，避免只堆一串名词。",
+    pairs: [
+      { cn: "以北京为例，故宫每年吸引大量游客。", en: "Take Beijing as an example. The Forbidden City attracts a huge number of visitors every year." },
+      { cn: "孩子们更喜欢动画片，比如《冰雪奇缘》《魔发奇缘》，就不一一列举了。", en: "Children prefer animations such as Frozen and Tangled, to name a few." },
+      { cn: "以我自己的经历为例，我以前经常熬夜，白天效率很低。", en: "Take my own experience as an example — I used to stay up late and felt inefficient during the day." }
+    ],
+    tip: "to name a few 只能放句尾；Take … as an example 后面要跟一个完整句子。"
+  },
+  {
+    id: "x11", cat: "句型", type: "pattern", title: "句型 11 · 评价句型",
+    pattern: "It is + adj. + for sb. + to do sth.",
+    front: "用于：评价某件事对某群人（孩子、老人、上班族）的难易和重要性。",
+    pairs: [
+      { cn: "对老年人来说，学会用这些 app 并不容易。", en: "It is not easy for older people to learn to use these apps." },
+      { cn: "对孩子来说，理解这么复杂的内容很难。", en: "It is hard for children to understand such complicated content." },
+      { cn: "对上班族来说，每天自己做饭几乎不可能。", en: "It is almost impossible for office workers to cook for themselves every day." }
+    ],
+    tip: "评价事情用 for sb.；只有评价人的品质才用 of sb.（如 It is kind of you）。"
+  },
+  {
+    id: "x12", cat: "句型", type: "pattern", title: "句型 12 · 趋势递进",
+    pattern: "… is becoming increasingly … / The more …, the more …",
+    front: "用于：未来预测、变化类题（more or less? will people …?）。",
+    pairs: [
+      { cn: "交通越来越拥堵，因为车辆数量急剧增加。", en: "Traffic is becoming increasingly heavy because of the dramatically increasing number of vehicles." },
+      { cn: "人们越关注健康，就越愿意骑车上班。", en: "The more people care about their health, the more willing they are to cycle to work." },
+      { cn: "城市生活正变得越来越方便，但也越来越贵。", en: "City life is becoming increasingly convenient, but also increasingly expensive." }
+    ],
+    tip: "the more …, the more … 两边结构必须平行；increasingly 只能修饰形容词或副词。"
+  },
+  {
+    id: "x13", cat: "句型", type: "pattern", title: "句型 13 · 升华结尾",
+    pattern: "For me, it is more than just …; it is …",
+    front: "用于：最后一问「为什么喜欢」，把一个具体的东西拔高一层。",
+    pairs: [
+      { cn: "对我来说，它不只是一个工具，更是缓解无聊的良药。", en: "For me, it is more than just a tool; it is a perfect antidote to boredom." },
+      { cn: "对我来说，这个公园不只是一个地方，更是一段童年回忆。", en: "For me, this park is more than just a place; it is part of my childhood." },
+      { cn: "对我来说，这本书不只是一个故事，更是一种生活态度。", en: "For me, this book is more than just a story; it is an attitude towards life." }
+    ],
+    tip: "分号前后结构要对称；这句说完就收，别再补新信息。"
+  },
+  {
+    id: "x14", cat: "句型", type: "pattern", title: "句型 14 · 总结收尾",
+    pattern: "All in all, these are the reasons why … / That's why …",
+    front: "用于：任何需要收尾的题，一句话把刚才说的全部收住。",
+    pairs: [
+      { cn: "总而言之，这些就是我喜欢这个地方的原因。", en: "All in all, these are the reasons why I like this place so much." },
+      { cn: "总而言之，这就是为什么我认为政府应该投资文化项目。", en: "All in all, that is why I believe the government should invest in cultural projects." },
+      { cn: "这就是为什么我宁愿住在郊区，也不愿住在市中心。", en: "That is why I would rather live in the suburbs than in the city centre." }
+    ],
+    tip: "All in all 后面不要再加新理由；语气要干脆，收尾拖沓会显得没说完。"
   }
 ];
