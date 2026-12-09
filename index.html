@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>盘丝大法 · 口语闪卡</title>
+<meta name="description" content="雅思仙子口语体系闪卡：横轴 · 万能体系 · 保命手段 · Part 3">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-deco"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="seal">仙</div>
+    <div>
+      <h1>盘丝大法 · 口语闪卡</h1>
+      <p>横轴 · 万能体系 · 保命手段 · Part 3</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="stat">
+      <strong id="statMastered">0</strong><span>/ <em id="statTotal">0</em> 已掌握</span>
+    </div>
+    <button class="icon-btn" id="btnReset" title="清空学习记录">重置</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="filters" id="filters">
+    <button class="chip active" data-cat="全部">全部 <em>0</em></button>
+    <button class="chip" data-cat="横轴">横轴 <em>0</em></button>
+    <button class="chip" data-cat="万能体系">万能体系 <em>0</em></button>
+    <button class="chip" data-cat="保命手段">保命手段 <em>0</em></button>
+    <button class="chip" data-cat="Part 3">Part 3 <em>0</em></button>
+  </nav>
+
+  <div class="stage-tools">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="tools">
+      <button class="ghost-btn" id="btnShuffle">🔀 打乱</button>
+      <button class="ghost-btn" id="btnWeak">🎯 只练不熟</button>
+      <span class="counter" id="counter">1 / 1</span>
+    </div>
+  </div>
+
+  <section class="card-stage" id="cardStage">
+    <div class="card" id="card">
+      <div class="card-inner" id="cardInner">
+        <div class="face front">
+          <div class="face-top">
+            <span class="cat-tag" id="frontCat">横轴</span>
+            <span class="card-no" id="frontNo">01</span>
+          </div>
+          <h2 class="card-title" id="frontTitle">—</h2>
+          <p class="prompt" id="frontPrompt">—</p>
+          <div class="flip-hint">轻点卡片 / 空格 翻面</div>
+        </div>
+        <div class="face back">
+          <div class="face-top">
+            <span class="cat-tag" id="backCat">横轴</span>
+            <span class="card-no" id="backNo">01</span>
+          </div>
+          <h3 class="back-title" id="backTitle">—</h3>
+          <div class="pairs" id="backPairs"></div>
+          <div class="tip" id="backTip"></div>
+        </div>
+      </div>
+    </div>
+    <div class="empty" id="emptyState">这个分类已经全部掌握啦 🎉</div>
+  </section>
+
+  <div class="actions">
+    <button class="act know" data-level="3"><span>认识</span><em>3</em></button>
+    <button class="act fuzzy" data-level="2"><span>模糊</span><em>2</em></button>
+    <button class="act unknown" data-level="1"><span>不认识</span><em>1</em></button>
+  </div>
+
+  <div class="navbar">
+    <button class="nav-btn" id="btnPrev">← 上一张</button>
+    <button class="nav-btn primary" id="btnFlip">翻面</button>
+    <button class="nav-btn" id="btnNext">下一张 →</button>
+  </div>
+
+  <p class="footnote">空格 翻面 · ← → 切换 · 1 / 2 / 3 标记熟练度 · 进度只存在本机浏览器</p>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
