@@ -14,7 +14,8 @@
     card: $("card"),
     cardInner: $("cardInner"),
     frontCat: $("frontCat"), frontNo: $("frontNo"), frontTitle: $("frontTitle"), frontPrompt: $("frontPrompt"),
-    frontPattern: $("frontPattern"),
+    frontPattern: $("frontPattern"), frontList: $("frontList"), frontListLabel: $("frontListLabel"),
+    frontMain: document.querySelector(".front-main"),
     backCat: $("backCat"), backNo: $("backNo"), backTitle: $("backTitle"),
     backPattern: $("backPattern"),
     backPairs: $("backPairs"), backTip: $("backTip"),
@@ -157,6 +158,21 @@
     el.frontPattern.classList.toggle("show", isPattern && !!card.pattern);
     el.backPattern.textContent = card.pattern || "";
     el.backPattern.classList.toggle("show", isPattern && !!card.pattern);
+
+    // 句型卡正面也给中文例句：先翻译，再翻面看英文
+    el.frontList.innerHTML = "";
+    if (isPattern) {
+      (card.pairs || []).forEach((p) => {
+        if (!p.cn) return;
+        const li = document.createElement("li");
+        li.textContent = p.cn;
+        el.frontList.appendChild(li);
+      });
+    }
+    const hasCnList = el.frontList.children.length > 0;
+    el.frontList.classList.toggle("show", hasCnList);
+    el.frontListLabel.classList.toggle("show", hasCnList);
+    if (el.frontMain) el.frontMain.scrollTop = 0;
 
     el.backPairs.classList.toggle("cn-first", isPattern);
     el.backPairs.innerHTML = "";
