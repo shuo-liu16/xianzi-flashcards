@@ -271,6 +271,15 @@ h1 {
   color: var(--prompt-ink);
   max-width: 42em;
 }
+.prompt-cn {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-faint);
+  max-width: 42em;
+}
+.prompt-cn:empty { display: none; }
+
 /* 句型卡：结构框 */
 .pattern-box { display: none; }
 .pattern-box.show {

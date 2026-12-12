@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const CARDS = window.DECK || [];
+  const CARDS = (window.DECK_PART1 || []).concat(window.DECK || []);
   const STORE_KEY = "xianzi-flashcards-v1";
 
   const $ = (id) => document.getElementById(id);
@@ -14,7 +14,7 @@
     card: $("card"),
     cardInner: $("cardInner"),
     frontCat: $("frontCat"), frontNo: $("frontNo"), frontTitle: $("frontTitle"), frontPrompt: $("frontPrompt"),
-    frontPattern: $("frontPattern"), frontList: $("frontList"), frontListLabel: $("frontListLabel"),
+    frontPattern: $("frontPattern"), frontList: $("frontList"), frontListLabel: $("frontListLabel"), frontCn: $("frontCn"),
     frontMain: document.querySelector(".front-main"),
     backCat: $("backCat"), backNo: $("backNo"), backTitle: $("backTitle"),
     backPattern: $("backPattern"),
@@ -149,9 +149,10 @@
     el.backCat.textContent = card.cat;
     el.frontNo.textContent = pad(state.idx + 1);
     el.backNo.textContent = pad(state.idx + 1);
-    el.frontTitle.textContent = card.title;
-    el.backTitle.textContent = card.title;
+    el.frontTitle.textContent = card.title || (card.topic ? card.topic + " · " + card.no : "—");
+    el.backTitle.textContent = el.frontTitle.textContent;
     el.frontPrompt.textContent = card.front;
+    el.frontCn.textContent = card.cnq || "";
 
     // 句型卡：正面给结构 + 场景，背面重复结构做提醒
     el.frontPattern.textContent = card.pattern || "";
