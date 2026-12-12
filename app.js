@@ -4,9 +4,19 @@
   const CARDS = (window.DECK_PART1 || []).concat(window.DECK || []);
   const STORE_KEY = "xianzi-flashcards-v1";
 
+  // Part 1 的话题顺序 = 数据里的出现顺序，用于「一组一练」
+  const P1_TOPICS = (function () {
+    const seen = [];
+    (window.DECK_PART1 || []).forEach((c) => {
+      if (c.cat === "Part 1" && c.topic && seen.indexOf(c.topic) < 0) seen.push(c.topic);
+    });
+    return seen;
+  })();
+
   const $ = (id) => document.getElementById(id);
   const el = {
     filters: $("filters"),
+    topicBar: $("topicBar"), topicChips: $("topicChips"),
     statMastered: $("statMastered"),
     statTotal: $("statTotal"),
     progressFill: $("progressFill"),
@@ -20,13 +30,14 @@
     backPattern: $("backPattern"),
     backPairs: $("backPairs"), backTip: $("backTip"),
     empty: $("emptyState"),
-    btnShuffle: $("btnShuffle"), btnWeak: $("btnWeak"),
+    btnShuffle: $("btnShuffle"), btnWeak: $("btnWeak"), btnNextTopic: $("btnNextTopic"),
     btnPrev: $("btnPrev"), btnNext: $("btnNext"), btnFlip: $("btnFlip"),
     btnReset: $("btnReset"), btnTheme: $("btnTheme")
   };
 
   const state = {
     cat: "全部",
+    topic: "全部",   // 仅 Part 1 使用：某一话题，或 "全部"
     weakOnly: false,
     shuffled: false,
     order: [],       // array of card objects in current display order
@@ -70,6 +81,7 @@
       if (d && typeof d === "object") {
         if (d.mastery && typeof d.mastery === "object") state.mastery = d.mastery;
         if (typeof d.cat === "string") state.cat = d.cat;
+        if (typeof d.topic === "string") state.topic = d.topic;
         if (typeof d.weakOnly === "boolean") state.weakOnly = d.weakOnly;
         if (typeof d.shuffled === "boolean") state.shuffled = d.shuffled;
       }
@@ -78,7 +90,7 @@
   function save() {
     try {
       localStorage.setItem(STORE_KEY, JSON.stringify({
-        mastery: state.mastery, cat: state.cat,
+        mastery: state.mastery, cat: state.cat, topic: state.topic,
         weakOnly: state.weakOnly, shuffled: state.shuffled
       }));
     } catch (e) { /* quota or private mode */ }
@@ -87,6 +99,9 @@
   /* ---------- deck building ---------- */
   function baseList() {
     let list = state.cat === "全部" ? CARDS.slice() : CARDS.filter((c) => c.cat === state.cat);
+    if (state.cat === "Part 1" && state.topic !== "全部") {
+      list = list.filter((c) => c.topic === state.topic);
+    }
     if (state.weakOnly) list = list.filter((c) => (state.mastery[c.id] || 0) < 2);
     if (state.shuffled) list = shuffle(list);
     return list;
@@ -113,6 +128,90 @@
   /* ---------- render ---------- */
   function pad(n) { return String(n).padStart(2, "0"); }
 
+  function p1Count(topic) {
+    return CARDS.filter((c) => c.cat === "Part 1" && (topic === "全部" || c.topic === topic)).length;
+  }
+
+  function makeTopicChip(name) {
+    const b = document.createElement("button");
+    b.className = "topic-chip";
+    b.dataset.topic = name;
+    b.appendChild(document.createTextNode(name === "全部" ? "全部话题" : name));
+    const em = document.createElement("em");
+    em.textContent = p1Count(name);
+    b.appendChild(em);
+    return b;
+  }
+
+  let topicsBuilt = false;
+  let needReveal = false;
+
+  function revealActiveTopic() {
+    const bar = el.topicChips;
+    const active = bar.querySelector(".topic-chip.active");
+    if (!active) return;
+    const left = active.offsetLeft;
+    const right = left + active.offsetWidth;
+    if (left < bar.scrollLeft) bar.scrollLeft = Math.max(0, left - 10);
+    else if (right > bar.scrollLeft + bar.clientWidth) {
+      bar.scrollLeft = right - bar.clientWidth + 10;
+    }
+  }
+
+  // 两侧渐隐，提示这排还能横向滑动
+  function updateTopicFades() {
+    const bar = el.topicChips;
+    if (!bar || !topicsBuilt) return;
+    const max = bar.scrollWidth - bar.clientWidth;
+    bar.classList.toggle("more-left", bar.scrollLeft > 2);
+    bar.classList.toggle("more-right", bar.scrollLeft < max - 2);
+  }
+
+  function renderTopics() {
+    const on = state.cat === "Part 1";
+    el.topicBar.classList.toggle("show", on);
+    if (el.btnNextTopic) el.btnNextTopic.hidden = !on;
+    if (!on) return;
+
+    if (state.topic !== "全部" && P1_TOPICS.indexOf(state.topic) < 0) state.topic = "全部";
+
+    if (!topicsBuilt) {
+      el.topicChips.appendChild(makeTopicChip("全部"));
+      P1_TOPICS.forEach((t) => el.topicChips.appendChild(makeTopicChip(t)));
+      topicsBuilt = true;
+    }
+
+    el.topicChips.querySelectorAll(".topic-chip").forEach((b) => {
+      const active = b.dataset.topic === state.topic;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+      // 该话题已掌握数量，方便知道这一组还剩几张
+      const em = b.querySelector("em");
+      if (em) {
+        const done = CARDS.filter((c) => c.cat === "Part 1"
+          && (b.dataset.topic === "全部" || c.topic === b.dataset.topic)
+          && (state.mastery[c.id] || 0) === 3).length;
+        const all = p1Count(b.dataset.topic);
+        em.textContent = done ? done + "/" + all : all;
+      }
+    });
+
+    if (needReveal) {
+      revealActiveTopic();
+      needReveal = false;
+    }
+    updateTopicFades();
+  }
+
+  function nextTopic() {
+    if (state.cat !== "Part 1") return;
+    needReveal = true;
+    const i = P1_TOPICS.indexOf(state.topic);
+    state.topic = i < 0 ? P1_TOPICS[0] : P1_TOPICS[(i + 1) % P1_TOPICS.length];
+    save();
+    rebuild();
+  }
+
   function render() {
     const total = state.order.length;
     const card = state.order[state.idx];
@@ -135,6 +234,8 @@
 
     el.btnShuffle.classList.toggle("on", state.shuffled);
     el.btnWeak.classList.toggle("on", state.weakOnly);
+
+    renderTopics();
 
     // progress within current deck
     const done = state.order.filter((c) => (state.mastery[c.id] || 0) === 3).length;
@@ -250,9 +351,25 @@
     const btn = e.target.closest(".chip");
     if (!btn) return;
     state.cat = btn.dataset.cat;
+    if (state.cat === "Part 1") { state.topic = "全部"; needReveal = true; }
     save();
     rebuild();
   });
+
+  el.topicChips.addEventListener("click", (e) => {
+    const btn = e.target.closest(".topic-chip");
+    if (!btn) return;
+    state.topic = btn.dataset.topic;
+    state.cat = "Part 1";
+    needReveal = true;
+    save();
+    rebuild();
+  });
+
+  el.topicChips.addEventListener("scroll", updateTopicFades, { passive: true });
+  window.addEventListener("resize", updateTopicFades);
+
+  el.btnNextTopic.addEventListener("click", nextTopic);
 
   el.cardInner.addEventListener("click", flip);
   el.btnFlip.addEventListener("click", flip);
@@ -292,6 +409,7 @@
     else if (e.key === "1") rate(1);
     else if (e.key === "2") rate(2);
     else if (e.key === "3") rate(3);
+    else if (e.key === "n" || e.key === "N") nextTopic();
     else if (e.key === "t" || e.key === "T") toggleTheme();
   });
 
@@ -312,5 +430,6 @@
   /* ---------- boot ---------- */
   load();
   applyTheme(currentTheme(), false);
+  if (state.cat === "Part 1" && state.topic !== "全部") needReveal = true;
   rebuild();
 })();

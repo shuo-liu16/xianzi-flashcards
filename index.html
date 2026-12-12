@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>盘丝大法 · 口语闪卡</title>
-<meta name="description" content="雅思仙子口语体系闪卡：横轴 · 万能体系 · 保命手段 · Part 3">
+<meta name="description" content="雅思口语闪卡：Part 1 一组一练 · 横轴 · 万能体系 · 句型 · 保命手段 · Part 3">
 <meta name="theme-color" id="metaTheme" content="#f8f5f0">
 <script>
   // 首屏前定主题，避免闪白
@@ -28,7 +28,7 @@
     <div class="seal">仙</div>
     <div>
       <h1>盘丝大法 · 口语闪卡</h1>
-      <p>横轴 · 万能体系 · 保命手段 · Part 3</p>
+      <p>Part 1 · 横轴 · 万能 · 句型 · 保命 · Part 3</p>
     </div>
   </div>
   <div class="top-right">
@@ -59,11 +59,17 @@
     <button class="chip" data-cat="Part 3">Part 3 <em>0</em></button>
   </nav>
 
+  <div class="topic-bar" id="topicBar">
+    <span class="topic-label">话题</span>
+    <div class="topic-chips" id="topicChips"></div>
+  </div>
+
   <div class="stage-tools">
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <div class="tools">
       <button class="ghost-btn" id="btnShuffle">🔀 打乱</button>
       <button class="ghost-btn" id="btnWeak">🎯 只练不熟</button>
+      <button class="ghost-btn" id="btnNextTopic" hidden>⏭ 下一组</button>
       <span class="counter" id="counter">1 / 1</span>
     </div>
   </div>
@@ -113,7 +119,7 @@
     <button class="nav-btn" id="btnNext">下一张 →</button>
   </div>
 
-  <p class="footnote">空格 翻面 · ← → 切换 · 1 / 2 / 3 标记熟练度 · T 夜间模式 · 进度只存在本机浏览器</p>
+  <p class="footnote">空格 翻面 · ← → 切换 · 1 / 2 / 3 标记熟练度 · N 下一组 · T 夜间模式 · 进度只存在本机浏览器</p>
 </main>
 
 <script src="data.js"></script>
